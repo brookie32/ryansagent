@@ -9,7 +9,7 @@ async function apiGet(path: string, params?: Params) {
     if (value !== undefined) url.searchParams.set(key, String(value));
   }
   const res = await fetch(url, {
-    headers: { "x-vercel-protection-bypass": BYPASS_TOKEN },
+    headers: { "x-vercel-protection-bypass": BYPASS_TOKEN as string },
   });
   if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
   return res.json();
